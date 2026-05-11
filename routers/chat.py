@@ -1,5 +1,4 @@
 from fastapi import APIRouter
-from pydantic import Field
 from starlette import status
 
 from database import db_dependency
@@ -11,7 +10,7 @@ from crud import save_chat
 router = APIRouter()
 
 @router.post("/chat", status_code=status.HTTP_201_CREATED)
-async def send_message(db: db_dependency, message: ChatRequest = Field(min_length=3)):
+async def send_message(db: db_dependency, message: ChatRequest):
 
     temp = await send_to_ai(message.request)
 

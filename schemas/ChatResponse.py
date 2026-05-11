@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class ChatResponse(BaseModel):
-    response: str
+    response: str  = Field(min_length=3)
