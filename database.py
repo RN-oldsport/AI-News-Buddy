@@ -6,8 +6,10 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import Session
 from fastapi import Depends
 
+from conf import sqlalchemy_database_url
 
-SQLALCHEMY_DB_URL = ""
+
+SQLALCHEMY_DB_URL = sqlalchemy_database_url
 
 engine = create_engine(SQLALCHEMY_DB_URL)
 
