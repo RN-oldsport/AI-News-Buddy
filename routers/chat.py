@@ -14,7 +14,7 @@ async def send_message(db: db_dependency, message: ChatRequest):
 
     temp = await send_to_ai(message.request)
 
-    response = ChatResponse(temp)
+    response = ChatResponse(response=temp)
 
     save_chat(db, message, response)
 
