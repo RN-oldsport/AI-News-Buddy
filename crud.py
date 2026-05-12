@@ -17,5 +17,6 @@ def save_chat(db: Session,
     db.add(new_chat_db)
 
     db.commit()
-    db.refresh()
+    db.refresh(new_chat_db)
 
+    return new_chat_db
