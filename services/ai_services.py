@@ -30,5 +30,3 @@ async def get_response() -> None:
     # What should I say in FastAPI instead of asyncio.gather(n1, n2 .....) ?
 
     print(res)
-
-asyncio.run(get_response())
