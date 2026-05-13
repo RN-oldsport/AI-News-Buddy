@@ -1,11 +1,10 @@
 from fastapi_offline import FastAPIOffline
-from sqlalchemy import create_engine
-from conf import sqlalchemy_database_url
+from database import engine
 
 from routers.chat import router as chat_router
+from models import chat_db_model as models
 
-
-engine = create_engine(sqlalchemy_database_url)
+models.Base.metadata.create_all(bind=engine)
 
 app = FastAPIOffline()
 
