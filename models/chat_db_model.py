@@ -2,7 +2,7 @@ from datetime import datetime as dt
 
 from sqlalchemy import Column, Integer, String, DateTime
 
-from database import Base
+from core.database import Base
 
 class Chat(Base):
     __tablename__ = "chats"
