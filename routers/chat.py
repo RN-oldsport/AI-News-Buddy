@@ -22,8 +22,9 @@ async def send_message(db: db_dependency, message: ChatRequest):
 
     return response
 
+
 @router.get("/load")
-def load_chat():
+def load_news():
 
     head_news = get_head_news()
 
