@@ -2,9 +2,11 @@ from fastapi_offline import FastAPIOffline
 from core.database import engine
 
 from routers.chat import router as chat_router
-from models import chat_db_model as models
+from models import chat_db_model as chats
+from models import news_db_model as news
 
-models.Base.metadata.create_all(bind=engine)
+chats.Base.metadata.create_all(bind=engine)
+news.Base.metadata.create_all(bind=engine)
 
 app = FastAPIOffline()
 
