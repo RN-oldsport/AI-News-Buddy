@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from starlette import status
 
-from database import db_dependency
+from core.database import db_dependency
 from schemas.ChatRequest import ChatRequest
 from schemas.ChatResponse import ChatResponse
 from services.ai_services import send_to_ai

@@ -1,8 +1,6 @@
-import asyncio
-
 from openai import AsyncOpenAI
 
-from conf import api_secret_key as key
+from core.conf import api_secret_key as key
 
 
 client = AsyncOpenAI(
