@@ -4,3 +4,5 @@
 *.xml
 
 .env
+
+services/rss_manual_check.py
