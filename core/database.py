@@ -6,7 +6,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import Session
 from fastapi import Depends
 
-from conf import sqlalchemy_database_url
+from core.conf import sqlalchemy_database_url
 
 
 SQLALCHEMY_DB_URL = sqlalchemy_database_url
