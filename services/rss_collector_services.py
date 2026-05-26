@@ -1,6 +1,8 @@
 import feedparser
 from datetime import datetime
 
+from schemas.news_schema import NewsSchema
+
 '''
 اقتصادی:
 https://www.asriran.com/fa/rss/1/4
@@ -11,12 +13,12 @@ def get_head_news(n: int=10,
                   url: str='https://www.asriran.com/fa/rss/1/4') -> list[dict]:  # Default values
 
     feed = feedparser.parse(url)
+    head_news = []
 
     if feed.bozo:
         print(f"خطا: {feed.bozo_exception}")
     else:
 
-        head_news = []
         i = 0
         for entry in feed.entries:
 
@@ -36,11 +38,12 @@ def get_head_news(n: int=10,
 
             i += 1
 
-            head_news.append({
-                'title': title,
-                'link': link,
-                'summary': summary,
-                'pub_date': pub_date,
-            })
+            the_news = NewsSchema(
+                title = title,
+                link = link,
+                summary = summary,
+                pub_date = pub_date
+            )
+            head_news.append(the_news)
 
     return head_news
