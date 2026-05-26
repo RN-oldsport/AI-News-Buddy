@@ -1,5 +1,6 @@
 from fastapi_offline import FastAPIOffline
 from core.database import engine
+import uvicorn
 
 from routers.chat import router as chat_router
 from routers.news import router as news_router
@@ -14,4 +15,7 @@ app = FastAPIOffline()
 
 app.include_router(chat_router)
 app.include_router(news_router)
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", reload=False)
 
