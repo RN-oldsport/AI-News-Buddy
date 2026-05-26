@@ -2,7 +2,7 @@ from fastapi import APIRouter
 
 from core.database import db_dependency
 from crud.news_crud import save_news, delete_all_news
-from services.rss_services import get_head_news
+from services.rss_collector_services import get_head_news
 
 router = APIRouter()
 
