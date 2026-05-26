@@ -6,3 +6,5 @@
 .env
 
 services/rss_manual_check.py
+
+test/
