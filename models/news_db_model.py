@@ -11,3 +11,4 @@ class News(Base):
     summary = Column(String)
     link = Column(String)
     pub_date = Column(DateTime)
+    full_text = Column(String, nullable=True)

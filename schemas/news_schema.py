@@ -7,3 +7,4 @@ class NewsSchema(BaseModel):
     link: str
     summary: str
     pub_date: datetime
+    full_text: str
