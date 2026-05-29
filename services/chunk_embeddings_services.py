@@ -1,8 +1,7 @@
-import openai
 from sqlalchemy.orm import Session
 
 from models.news_chunk_embedding import NewsChunkEmbedding
-from services.ai_services import send_ai_messages
+from services.ai_services import client, send_ai_messages
 
 
 def chunk(text: str, chunk_size=500) -> list[str]:
@@ -10,21 +9,24 @@ def chunk(text: str, chunk_size=500) -> list[str]:
     return [text[i:i+chunk_size] for i in range(0, len(text), chunk_size)]
 
 
-def get_embedding(text: str) -> list[float]:
+async def get_embedding(text: str) -> list[float]:
 
-    response = openai.embeddings.create(input=text,
+    response = await client.embeddings.create(input=text,
                                         model="text-embedding-3-small")
     return response.data[0].embedding
 
 
 
-def save_chunks_embeddings(db: Session, full_text: str, news_id: int):
+async def save_chunks_embeddings(db: Session, full_text: str, news_id: int):
 
     chunks = chunk(full_text)
 
     for this_chunk in chunks:
-        embedded_vector = get_embedding(this_chunk)
-        news_chunk = NewsChunkEmbedding(news_id, this_chunk, embedded_vector)
+        embedded_vector = await get_embedding(this_chunk)
+        news_chunk = NewsChunkEmbedding(news_id=news_id,
+                                        chunk_text=this_chunk,
+                                        embedding=embedded_vector
+                                        )
         db.add(news_chunk)
     db.commit()
 
@@ -66,10 +68,10 @@ def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[dict]:
     return final_message
 
 
-def answer_question(db: Session, news_id: int, user_question: str) -> str:
+async def answer_question(db: Session, news_id: int, user_question: str) -> str:
 
     prompt = prepare_prompt(db, news_id, user_question)
 
-    ai_response = send_ai_messages(prompt)
+    ai_response = await send_ai_messages(prompt)
 
     return ai_response
