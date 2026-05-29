@@ -41,3 +41,20 @@ def retrieve_relevant_chunks(db: Session,
     ).limit(3).all()
 
     return [this_chunk.chunk_text for this_chunk in relevant_chunks]
+
+
+def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[str]:
+
+    context_list = retrieve_relevant_chunks(db, news_id, user_question)
+
+    context_text = "\n---\n".join(context_list)
+
+    system_prompt = """
+        شما یک دستیار هوشمند پاسخگویی به سوالات بر اساس اخبار هستید.
+        لطفاً فقط و فقط بر اساس اطلاعاتی که در کانتکست زیر آمده است به سوال کاربر پاسخ دهید.
+        اگر جواب در کانتکست نیست، بگویید "اطلاعاتی در این باره در خبر یافت نشد."
+        """
+
+    user_prompt = f"کانتکست:\n{context_text}\n\nسوال کاربر: {user_question}"
+
+    return [system_prompt, user_prompt]
