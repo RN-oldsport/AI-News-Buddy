@@ -2,6 +2,7 @@ import openai
 from sqlalchemy.orm import Session
 
 from models.news_chunk_embedding import NewsChunkEmbedding
+from services.ai_services import send_ai_messages
 
 
 def chunk(text: str, chunk_size=500) -> list[str]:
@@ -43,7 +44,7 @@ def retrieve_relevant_chunks(db: Session,
     return [this_chunk.chunk_text for this_chunk in relevant_chunks]
 
 
-def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[str]:
+def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[dict]:
 
     context_list = retrieve_relevant_chunks(db, news_id, user_question)
 
@@ -57,4 +58,18 @@ def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[str]:
 
     user_prompt = f"کانتکست:\n{context_text}\n\nسوال کاربر: {user_question}"
 
-    return [system_prompt, user_prompt]
+    final_message = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt}
+        ]
+
+    return final_message
+
+
+def answer_question(db: Session, news_id: int, user_question: str) -> str:
+
+    prompt = prepare_prompt(db, news_id, user_question)
+
+    ai_response = send_ai_messages(prompt)
+
+    return ai_response
