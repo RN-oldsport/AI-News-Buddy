@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, DateTime, Integer
+from sqlalchemy import Column, String, DateTime, Integer, Text
 
 from core.database import Base
 
@@ -11,4 +11,4 @@ class News(Base):
     summary = Column(String)
     link = Column(String)
     pub_date = Column(DateTime)
-    full_text = Column(String, nullable=True)
+    full_text = Column(Text, nullable=True)
