@@ -40,6 +40,6 @@ def extract_news_text(url: str) -> str:
         return f"خطا در ارتباط با سایت. کد خطا: {response.status_code}"
 
 
-url_to_scrape = "https://www.asriran.com/fa/news/1165687/%D8%B3%D8%B1%DA%AF%DB%8C%D8%AC%D9%87-%D9%82%DB%8C%D9%85%D8%AA%DB%8C-%D8%AF%D8%B1-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%B7%D9%84%D8%A7-%D8%B1%DA%A9%D9%88%D8%AF-%D8%B3%D9%86%DA%AF%DB%8C%D9%86-%D8%AF%D8%B1-%D9%BE%DB%8C-%D9%86%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%AA"
-extracted_text = extract_news_text(url_to_scrape)
-print(extracted_text)
+# url_to_scrape = "https://www.asriran.com/fa/news/1165687/%D8%B3%D8%B1%DA%AF%DB%8C%D8%AC%D9%87-%D9%82%DB%8C%D9%85%D8%AA%DB%8C-%D8%AF%D8%B1-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%B7%D9%84%D8%A7-%D8%B1%DA%A9%D9%88%D8%AF-%D8%B3%D9%86%DA%AF%DB%8C%D9%86-%D8%AF%D8%B1-%D9%BE%DB%8C-%D9%86%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%AA"
+# extracted_text = extract_news_text(url_to_scrape)
+# print(extracted_text)
