@@ -26,3 +26,18 @@ def save_chunks_embeddings(db: Session, full_text: str, news_id: int):
         news_chunk = NewsChunkEmbedding(news_id, this_chunk, embedded_vector)
         db.add(news_chunk)
     db.commit()
+
+
+def retrieve_relevant_chunks(db: Session,
+                             news_id: int,
+                             user_question: str) -> list[str]:
+
+    question_vector = get_embedding(user_question)
+
+    relevant_chunks = db.query(NewsChunkEmbedding).filter(
+        NewsChunkEmbedding.news_id == news_id
+    ).order_by(
+        NewsChunkEmbedding.embedding.l2_distance(question_vector)
+    ).limit(3).all()
+
+    return [this_chunk.chunk_text for this_chunk in relevant_chunks]
