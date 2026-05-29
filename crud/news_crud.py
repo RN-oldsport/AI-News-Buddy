@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from models.news_db_model import News
-from schemas.news_schema import NewsSchema, NewsUpdate
+from schemas.news_schema import NewsSchema
 
 
 def save_news(db: Session, news_list: list[NewsSchema]):
@@ -31,5 +31,5 @@ def delete_news(db, news_id):
 
 def delete_all_news(db):
     db.query(News).delete()
-    db.execute(text("TRUNCATE TABLE news RESTART IDENTITY"))
+    db.execute(text("TRUNCATE TABLE news RESTART IDENTITY CASCADE"))
     db.commit()
