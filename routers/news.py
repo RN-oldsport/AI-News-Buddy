@@ -27,14 +27,14 @@ def load_news(db: db_dependency):
     return head_news
 
 @router.post("/news/{news_id}/extract")
-def get_full_text(db: db_dependency, news_id: int):
+async def get_full_text(db: db_dependency, news_id: int):
 
     news_db = get_news_by_id(db, news_id)
     url = news_db.link
 
     full_text = extract_news_text(url)
 
-    save_chunks_embeddings(db, full_text, news_id)
+    await save_chunks_embeddings(db, full_text, news_id)
 
     news_db.full_text = full_text
 
@@ -43,10 +43,10 @@ def get_full_text(db: db_dependency, news_id: int):
     return full_text
 
 
-@router.post("/news/{news_id}/answer}")
-def answer_based_on_news(db: db_dependency, news_id: int, user_question: str) -> str:
+@router.post("/news/{news_id}/answer")
+async def answer_based_on_news(db: db_dependency, news_id: int, user_question: str) -> str:
 
-    ai_response = answer_question(db, news_id, user_question)
+    ai_response = await answer_question(db, news_id, user_question)
 
     ai_response_chat = ChatResponse(response=ai_response)
     user_question_chat = ChatRequest(request=user_question)

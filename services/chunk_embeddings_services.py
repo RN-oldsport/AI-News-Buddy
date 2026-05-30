@@ -31,11 +31,11 @@ async def save_chunks_embeddings(db: Session, full_text: str, news_id: int):
     db.commit()
 
 
-def retrieve_relevant_chunks(db: Session,
+async def retrieve_relevant_chunks(db: Session,
                              news_id: int,
                              user_question: str) -> list[str]:
 
-    question_vector = get_embedding(user_question)
+    question_vector = await get_embedding(user_question)
 
     relevant_chunks = db.query(NewsChunkEmbedding).filter(
         NewsChunkEmbedding.news_id == news_id
@@ -46,16 +46,18 @@ def retrieve_relevant_chunks(db: Session,
     return [this_chunk.chunk_text for this_chunk in relevant_chunks]
 
 
-def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[dict]:
+async def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[dict]:
 
-    context_list = retrieve_relevant_chunks(db, news_id, user_question)
+    context_list = await retrieve_relevant_chunks(db, news_id, user_question)
 
     context_text = "\n---\n".join(context_list)
 
     system_prompt = """
-        شما یک دستیار هوشمند پاسخگویی به سوالات بر اساس اخبار هستید.
-        لطفاً فقط و فقط بر اساس اطلاعاتی که در کانتکست زیر آمده است به سوال کاربر پاسخ دهید.
-        اگر جواب در کانتکست نیست، بگویید "اطلاعاتی در این باره در خبر یافت نشد."
+        شما یک رفیق خبری برای خبر رسانی به کاربر، فقط بر اساس اخبار و سوالات کاربر هستید.
+        بر اساس اطلاعاتی که در کانتکست زیر آمده است به سوال کاربر پاسخ دهید.
+        مثل یک انسان آگاه صحبت کن، نه که طوطی وار متن رو برای کاربر بنویسی، بلکه علاوه بر اون تحلیل داشته باش.
+        کوتاه و مختصر صحبت کن و فقط به سوال کاربر بپرداز، نه حاشیه.
+        اگر جواب در کانتکست نیست، بگویید "اطلاعاتی در این باره توی خبر نیومده."
         """
 
     user_prompt = f"کانتکست:\n{context_text}\n\nسوال کاربر: {user_question}"
@@ -70,7 +72,7 @@ def prepare_prompt(db: Session, news_id: int, user_question: str) -> list[dict]:
 
 async def answer_question(db: Session, news_id: int, user_question: str) -> str:
 
-    prompt = prepare_prompt(db, news_id, user_question)
+    prompt = await prepare_prompt(db, news_id, user_question)
 
     ai_response = await send_ai_messages(prompt)
 
